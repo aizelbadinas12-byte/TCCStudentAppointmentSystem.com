@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home | S.A.P.</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <header>
+      <img src="sas1.png" alt="S.A.P. Student Appointment System logo" class="header-logo">
+      <div class="header-text">
+        <h1>Student Appointment System</h1>
+        <p>BOOK. MANAGE. SUCCEED.</p>
+      </div>
+    </header>
+
+    <nav aria-label="Main navigation">
+      <a href="Main.html">Home</a>
+      <a href="Appoint.html">Appointments</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">S.A.P. · STUDENT APPOINTMENT SYSTEM</p>
+          <h2>Book. Manage. Succeed.</h2>
+          <p>Plan your visit to school offices and advisers with a simple student appointment system.</p>
+          <div class="button-row">
+            <a class="button" href="Appoint.html">Book an Appointment</a>
+            <span id="authActions"><a class="button primary" href="Log.html">Sign In</a></span>
+          </div>
+          <p id="homeGreeting" class="muted hero-greeting"></p>
+        </div>
+        <div class="hero-mark">▣</div>
+      </section>
+
+      <div class="stats">
+        <div class="stat"><span>Active appointments</span><strong id="homeTotal">0</strong></div>
+        <div class="stat"><span>Pending requests</span><strong id="homePending">0</strong></div>
+        <div class="stat"><span>Confirmed bookings</span><strong id="homeConfirmed">0</strong></div>
+      </div>
+
+      <section>
+        <div class="topline">
+          <div>
+            <h2>Upcoming Appointments</h2>
+            <p class="muted">Recent bookings saved in this browser.</p>
+          </div>
+          <a href="Appoint.html" class="button">＋ New Booking</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Service</th>
+                <th>Student</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="upcomingRows"></tbody>
+          </table>
+        </div>
+        <div class="empty-state hidden" id="upcomingEmpty">
+          No upcoming appointments yet. Book your first appointment to see it here.
+        </div>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-symbol">1</div>
+            <h3>Choose a service</h3>
+            <p class="muted">Select Advising, Enrollment, Guidance, or Document Request.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-symbol">2</div>
+            <h3>Submit your request</h3>
+            <p class="muted">Enter your contact details and choose a date.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© <span id="currentYear">2026</span> Student Appointment System</p>
+      <p>RICA E. BACUS · JADE KAREN L. PACANA · MARK JOSHUA MOLLEJON · AIZEL BADINAS</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

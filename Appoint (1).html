@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Appointments | S.A.P.</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <header>
+      <img src="sas1.png" alt="S.A.P. Student Appointment System logo" class="header-logo">
+      <div class="header-text">
+        <h1>Student Appointment System</h1>
+        <p>BOOK. MANAGE. SUCCEED.</p>
+      </div>
+    </header>
+
+    <nav aria-label="Main navigation">
+      <a href="Main.html">Home</a>
+      <a href="Appoint.html">Appointments</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+      <section>
+        <p class="eyebrow">BOOK A VISIT</p>
+        <h2>Book an Appointment</h2>
+        <p class="muted">
+          Sign in as a student before booking. Each student sees their own appointment count on the Home page.
+        </p>
+        <p>
+          <a class="admin-link" href="Log.html">Sign in / Switch account</a> ·
+          <a class="admin-link" href="Main.html">Back to Home</a>
+        </p>
+
+        <form id="appointmentForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" required minlength="2" maxlength="100" placeholder="Enter your full name">
+            </div>
+            <div class="form-field">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" required maxlength="150" placeholder="you@example.com">
+            </div>
+            <div class="form-field">
+              <label for="service">Service</label>
+              <select id="service" name="service" required>
+                <option>Advising</option>
+                <option>Enrollment</option>
+                <option>Guidance</option>
+                <option>Document Request</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="date">Preferred date</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+            <div class="form-field full">
+              <button class="primary" type="submit">Submit Appointment Request</button>
+              <p id="result" class="message" role="status"></p>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section>
+        <h2>Before you submit</h2>
+        <ul>
+          <li>Use a valid email address.</li>
+          <li>Select today or a future date.</li>
+          <li>Check the Home page for your current appointment status.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© <span id="currentYear">2026</span> Student Appointment System</p>
+      <p>RICA E. BACUS · JADE KAREN L. PACANA · MARK JOSHUA MOLLEJON · AIZEL BADINAS</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

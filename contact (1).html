@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Us | S.A.P.</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <header>
+      <img src="sas1.png" alt="S.A.P. Student Appointment System logo" class="header-logo">
+      <div class="header-text">
+        <h1>Student Appointment System</h1>
+        <p>BOOK. MANAGE. SUCCEED.</p>
+      </div>
+    </header>
+
+    <nav aria-label="Main navigation">
+      <a href="Main.html">Home</a>
+      <a href="Appoint.html">Appointments</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+      <div class="two-col">
+        <section>
+          <p class="eyebrow">GET IN TOUCH</p>
+          <h2>Contact Us</h2>
+          <p class="muted">Send a message to the project team.</p>
+
+          <form id="contactForm">
+            <div class="form-field">
+              <label for="contactName">Name</label>
+              <input id="contactName" required minlength="2" maxlength="100">
+            </div>
+            <div class="form-field">
+              <label for="contactEmail">Email</label>
+              <input id="contactEmail" type="email" required maxlength="150">
+            </div>
+            <div class="form-field">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" required minlength="5" maxlength="1000"></textarea>
+            </div>
+            <button class="primary" type="submit">Send Message</button>
+            <p id="contactResult" class="message" role="status"></p>
+          </form>
+        </section>
+
+        <aside>
+          <h2>School Location</h2>
+          <p class="muted">Cebu City, Philippines</p>
+          <iframe
+            class="map-frame"
+            title="Map of Cebu City"
+            src="https://www.google.com/maps?q=Cebu%20City%20Philippines&output=embed"
+            loading="lazy"></iframe>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>© <span id="currentYear">2026</span> Student Appointment System</p>
+      <p>RICA E. BACUS · JADE KAREN L. PACANA · MARK JOSHUA MOLLEJON · AIZEL BADINAS</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

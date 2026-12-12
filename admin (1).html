@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Panel | S.A.P.</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <header>
+      <img src="sas1.png" alt="S.A.P. Student Appointment System logo" class="header-logo">
+      <div class="header-text">
+        <h1>Student Appointment System</h1>
+        <p>BOOK. MANAGE. SUCCEED.</p>
+      </div>
+    </header>
+
+    <nav aria-label="Main navigation">
+      <a href="Main.html">Home</a>
+      <a href="Appoint.html">Appointments</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">ADMINISTRATOR AREA</p>
+          <h2>Appointment Dashboard</h2>
+          <p>Review requests, update appointment statuses, and manage student records.</p>
+          <div class="button-row">
+            <button id="exportCsv" class="primary" type="button">Export Appointments CSV</button>
+            <button id="logoutBtn" type="button">Log Out</button>
+          </div>
+        </div>
+        <div class="hero-mark">▦</div>
+      </section>
+
+      <div class="notice">
+        Demo mode: data is stored in this browser. This page does not provide secure server-side authentication.
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span>Total appointments</span><strong id="adminTotal">0</strong></div>
+        <div class="stat"><span>Pending</span><strong id="adminPending">0</strong></div>
+        <div class="stat"><span>Confirmed</span><strong id="adminConfirmed">0</strong></div>
+      </div>
+
+      <div class="stats stats-spaced">
+        <div class="stat"><span>Cancelled</span><strong id="adminCancelled">0</strong></div>
+        <div class="stat"><span>Data storage</span><strong class="stat-small">Browser</strong></div>
+        <div class="stat"><span>Available services</span><strong>4</strong></div>
+      </div>
+
+      <section>
+        <h2>Add an Appointment</h2>
+        <form id="adminBookingForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="adminName">Student name</label>
+              <input id="adminName" required minlength="2">
+            </div>
+            <div class="form-field">
+              <label for="adminEmail">Email</label>
+              <input id="adminEmail" type="email" required>
+            </div>
+            <div class="form-field">
+              <label for="adminService">Service</label>
+              <select id="adminService">
+                <option>Advising</option>
+                <option>Enrollment</option>
+                <option>Guidance</option>
+                <option>Document Request</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="adminDate">Appointment date</label>
+              <input id="adminDate" type="date" required>
+            </div>
+            <div class="form-field full">
+              <button class="primary" type="submit">Add Appointment</button>
+              <p id="adminFormResult" class="message" role="status"></p>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section>
+        <div class="topline">
+          <div>
+            <h2>Manage Appointments</h2>
+            <p class="muted">Change a status or remove a record.</p>
+          </div>
+        </div>
+        <div class="search-row">
+          <input id="adminSearch" type="search" placeholder="Search student, email, or service">
+          <select id="adminStatusFilter">
+            <option>All</option>
+            <option>Pending</option>
+            <option>Confirmed</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Email</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminAppointmentRows"></tbody>
+          </table>
+        </div>
+        <div class="empty-state hidden" id="adminEmpty">No matching appointments.</div>
+      </section>
+
+      <section>
+        <h2>Student Records</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Email</th>
+                <th>Appointment count</th>
+                <th>Latest service</th>
+              </tr>
+            </thead>
+            <tbody id="adminStudentRows"></tbody>
+          </table>
+        </div>
+        <div class="empty-state hidden" id="adminStudentEmpty">No student records yet.</div>
+      </section>
+
+      <section>
+        <h2>Contact Messages</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Message</th>
+                <th>Date received</th>
+              </tr>
+            </thead>
+            <tbody id="adminMessageRows"></tbody>
+          </table>
+        </div>
+        <div class="empty-state hidden" id="adminMessageEmpty">No contact messages yet.</div>
+      </section>
+
+      <p class="muted">Tip: students can book from Appoint.html. Their requests appear here in the same browser.</p>
+    </main>
+
+    <footer class="footer">
+      <p>© <span id="currentYear">2026</span> Student Appointment System</p>
+      <p>RICA E. BACUS · JADE KAREN L. PACANA · MARK JOSHUA MOLLEJON · AIZEL BADINAS</p>
+    </footer>
+
+    <div id="adminToast" class="hidden"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
